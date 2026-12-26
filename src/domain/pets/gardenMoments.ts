@@ -1,4 +1,4 @@
-import type { SpiritPet } from './types';
+import type { PetGesture, SpiritPet } from './types';
 
 export interface GardenMoment {
   readonly id: string;
@@ -6,6 +6,7 @@ export interface GardenMoment {
   readonly petName: string;
   readonly emoji: string;
   readonly text: string;
+  readonly gesture: PetGesture;
 }
 
 /**
@@ -25,6 +26,7 @@ export function getNextGardenMoment(
       petName: pet.name,
       emoji: pet.emoji,
       text,
+      gesture: pet.idleGesture,
     })),
   );
 
