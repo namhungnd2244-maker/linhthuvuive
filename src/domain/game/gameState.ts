@@ -3,7 +3,6 @@ import { getStarterPetIds, STARTER_PET_ID } from '../pets/catalog';
 export const GAME_STATE_VERSION = 1 as const;
 
 export interface GameSettings {
-  soundEnabled: boolean;
   reducedMotion: boolean;
 }
 
@@ -16,7 +15,6 @@ export interface GameState {
 
 export type GameAction =
   | { type: 'pet/select'; petId: string }
-  | { type: 'settings/sound'; enabled: boolean }
   | { type: 'settings/reduced-motion'; enabled: boolean }
   | { type: 'game/reset' };
 
@@ -26,7 +24,6 @@ export function createInitialGameState(): GameState {
     selectedPetId: STARTER_PET_ID,
     unlockedPetIds: getStarterPetIds(),
     settings: {
-      soundEnabled: false,
       reducedMotion: false,
     },
   };
@@ -63,10 +60,6 @@ export function normalizeGameState(value: unknown): GameState {
     selectedPetId,
     unlockedPetIds,
     settings: {
-      soundEnabled:
-        typeof incomingSettings.soundEnabled === 'boolean'
-          ? incomingSettings.soundEnabled
-          : initial.settings.soundEnabled,
       reducedMotion:
         typeof incomingSettings.reducedMotion === 'boolean'
           ? incomingSettings.reducedMotion
@@ -80,12 +73,6 @@ export function reduceGameState(state: GameState, action: GameAction): GameState
     case 'pet/select':
       if (!state.unlockedPetIds.includes(action.petId)) return state;
       return { ...state, selectedPetId: action.petId };
-
-    case 'settings/sound':
-      return {
-        ...state,
-        settings: { ...state.settings, soundEnabled: action.enabled },
-      };
 
     case 'settings/reduced-motion':
       return {
