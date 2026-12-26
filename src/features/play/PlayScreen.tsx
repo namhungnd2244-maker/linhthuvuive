@@ -8,12 +8,10 @@ export function PlayScreen() {
   const [message, setMessage] = useState('Chạm thử một bong bóng nhé. Không có điểm số hay đồng hồ — chỉ có những tiếng “bụp” vui tai.');
 
   function pop(id: string) {
-    setRemaining((current) => {
-      if (!current.includes(id)) return current;
-      setMessage(getPopMessage(poppedCount));
-      setPoppedCount((count) => count + 1);
-      return popBubble(current, id);
-    });
+    if (!remaining.includes(id)) return;
+    setRemaining((current) => popBubble(current, id));
+    setMessage(getPopMessage(poppedCount));
+    setPoppedCount((count) => count + 1);
   }
 
   function blowMore() {
