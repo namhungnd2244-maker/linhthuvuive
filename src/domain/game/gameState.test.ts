@@ -6,12 +6,11 @@ import {
 } from './gameState';
 
 describe('game state', () => {
-  it('starts with the silver wolf and pressure-free settings', () => {
+  it('starts with the silver wolf and a comfortable default', () => {
     const state = createInitialGameState();
 
     expect(state.selectedPetId).toBe('silver-wolf');
     expect(state.unlockedPetIds).toEqual(['silver-wolf']);
-    expect(state.settings.soundEnabled).toBe(false);
     expect(state.settings.reducedMotion).toBe(false);
   });
 
@@ -23,12 +22,14 @@ describe('game state', () => {
     expect(next.selectedPetId).toBe('silver-wolf');
   });
 
-  it('updates preferences without introducing care meters or streaks', () => {
+  it('updates accessibility preferences without creating care meters or streaks', () => {
     const state = createInitialGameState();
-    const next = reduceGameState(state, { type: 'settings/sound', enabled: true });
+    const next = reduceGameState(state, {
+      type: 'settings/reduced-motion',
+      enabled: true,
+    });
 
-    expect(next.settings.soundEnabled).toBe(true);
-    expect(next.settings.reducedMotion).toBe(false);
+    expect(next.settings.reducedMotion).toBe(true);
     expect('hunger' in next).toBe(false);
     expect('energy' in next).toBe(false);
     expect('streak' in next).toBe(false);
@@ -55,7 +56,7 @@ describe('game state', () => {
       schemaVersion: 1,
       selectedPetId: 'cloud-fox',
       unlockedPetIds: ['silver-wolf', 'cloud-fox'],
-      settings: { soundEnabled: false, reducedMotion: false },
+      settings: { reducedMotion: false },
     });
 
     expect(state.selectedPetId).toBe('silver-wolf');
