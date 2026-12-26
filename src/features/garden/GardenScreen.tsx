@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { getNextGardenMoment } from '../../domain/pets/gardenMoments';
 import { SPIRIT_PETS } from '../../domain/pets/catalog';
-import type { PetAction, SpiritPet } from '../../domain/pets/types';
+import type { PetAction, PetGesture, SpiritPet } from '../../domain/pets/types';
 import { PageHeader } from '../../shared/components/PageHeader';
 import { PetPortrait } from '../../shared/components/PetPortrait';
 import './garden-moments.css';
@@ -12,6 +12,7 @@ interface GardenMoment {
   petName: string;
   emoji: string | null;
   text: string;
+  gesture: PetGesture | null;
 }
 
 const WELCOME_MOMENT: GardenMoment = {
@@ -20,6 +21,7 @@ const WELCOME_MOMENT: GardenMoment = {
   petName: 'Khu vườn',
   emoji: null,
   text: 'Gió đang khẽ lay những bông hoa. Ba người bạn nhỏ đang ở quanh đây — bạn cứ thong thả ngắm nhé.',
+  gesture: null,
 };
 
 export function GardenScreen() {
@@ -37,6 +39,7 @@ export function GardenScreen() {
       petName: pet.name,
       emoji: pet.emoji,
       text: response,
+      gesture: action.gesture,
     });
     setActionCounts((current) => ({ ...current, [key]: nextIndex + 1 }));
   }
@@ -67,7 +70,14 @@ export function GardenScreen() {
           <div className="living-pets" aria-hidden="true">
             {SPIRIT_PETS.map((pet, index) => (
               <span
-                className={`living-pet living-pet-${index + 1}${moment.petId === pet.id ? ' living-pet-active' : ''}`}
+                className={[
+                  'living-pet',
+                  `living-pet-${index + 1}`,
+                  `pet-${pet.motionStyle}`,
+                  `pet-${pet.id}`,
+                  moment.petId === pet.id ? 'living-pet-active' : '',
+                  moment.petId === pet.id && moment.gesture ? `gesture-${moment.gesture}` : '',
+                ].filter(Boolean).join(' ')}
                 key={pet.id}
               >
                 {pet.emoji}
@@ -109,7 +119,7 @@ export function GardenScreen() {
               key={pet.id}
             >
               <div className="friend-card-top">
-                <PetPortrait emoji={pet.emoji} name={pet.name} className="friend-portrait" />
+                <PetPortrait emoji={pet.emoji} name={pet.name} petId={pet.id} className="friend-portrait" />
                 <div>
                   <p className="eyebrow">{pet.subtitle}</p>
                   <h3>{pet.name}</h3>
