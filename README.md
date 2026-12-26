@@ -17,7 +17,8 @@ Một khu vườn kỳ diệu nơi linh thú có cá tính riêng, tự tạo ra
 - Mỗi linh thú có cá tính, điều kỳ diệu, hành vi nền và các tương tác có nhiều phản hồi.
 - Khu vườn có sự kiện bất ngờ tùy chọn.
 - Góc khám phá có các chi tiết tương tác.
-- Mini-game Bong Bóng Bất Ngờ chơi được; luật chơi được tách thành domain helper thuần và có unit tests cho chạm bong bóng, chạm lặp, làm mới và biến thể lời nhắn; không điểm số, không thời hạn.
+- Mini-game Bong Bóng Bất Ngờ: domain helper thuần, state transition nguyên tử; CI đã xác nhận 24/24 tests trước B04; không điểm số, không thời hạn.
+- Góc sáng tạo: tự chọn phông cảnh, bật/tắt đồ trang trí và sắp xếp ba linh thú; có thể in/lưu cảnh qua hộp thoại trình duyệt; bản sắp đặt hiện chỉ tồn tại trong lần ghé màn hình.
 - Cài đặt giảm chuyển động và lưu cục bộ.
 - **Đây là prototype có tương tác**, chưa phải game hoàn chỉnh; hình linh thú hiện dùng emoji/CSS placeholder, chưa có asset minh họa/animation sản xuất và chưa có playtest.
 
@@ -62,8 +63,8 @@ vitest.config.ts
 | B00 — Foundation | App shell, domain, state, persistence, responsive layout, tests, CI | Đã dựng |
 | B01 — Living Garden | Hành vi nền tự nhiên, phản hồi tương tác giàu biểu cảm, nhịp hoạt ảnh | Đang prototype |
 | B02 — Three Personalities | Hoàn thiện khác biệt hành vi Sói, Cáo, Nghê | Đang prototype |
-| B03 — Playful Mini-game | Hoàn thiện Bong Bóng Bất Ngờ; thử thêm một trò nếu thật sự vui | Prototype + domain tests; chưa playtest |
-| B04 — Curiosity & Creativity | Khám phá chi tiết, trang trí và chụp ảnh tự do | Một phần |
+| B03 — Playful Mini-game | Hoàn thiện Bong Bóng Bất Ngờ; thử thêm một trò nếu thật sự vui | CI PASS 24/24; chưa playtest |
+| B04 — Curiosity & Creativity | Khám phá chi tiết, trang trí và chụp ảnh tự do | Prototype góc sáng tạo; chưa lưu lâu dài/QA |
 | B05 — Feel & Accessibility | Asset, âm thanh tùy chọn, giảm chuyển động, polish | Chưa hoàn thành |
 | B06 — Joy Playtest | Quan sát người chơi, phản hồi tự nguyện, sửa yếu tố nhàm/khó chịu | Chưa bắt đầu |
 | B07 — Release Candidate | Regression, dữ liệu, privacy, QA và GO/NO-GO | Chưa bắt đầu |
