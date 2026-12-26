@@ -60,11 +60,11 @@ describe('local game storage', () => {
     const exported = exportGameState(createInitialGameState());
     const parsed = JSON.parse(exported) as {
       product: string;
-      state: { schemaVersion: number; settings: { reducedMotion: boolean } };
+      state: { schemaVersion: number; settings: { reducedMotion: boolean; soundEffects: boolean; highContrast: boolean; largeText: boolean } };
     };
 
     expect(parsed.product).toBe('Linh Thú Viên');
-    expect(parsed.state.schemaVersion).toBe(2);
-    expect(parsed.state.settings.reducedMotion).toBe(false);
+    expect(parsed.state.schemaVersion).toBe(3);
+    expect(parsed.state.settings.reducedMotion).toBe(false);\n    expect(parsed.state.settings.soundEffects).toBe(false);
   });
 });
