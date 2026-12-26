@@ -28,7 +28,7 @@
 - [ ] Reduced motion: no nonessential animation.
 - [ ] High contrast and large text remain readable and do not clip.
 - [ ] Sound is off by default, only starts after explicit interaction, and can be disabled.
-- [ ] Offline reload / first-load failure behavior is documented and acceptable.
+- [ ] Confirm first-load failure behavior. Offline-first/PWA support is out of MVP scope; do not claim the game works offline unless separately implemented and tested.
 - [ ] Export/reset behavior and browser storage failure fallback verified.
 
 ## Playtest
