@@ -40,6 +40,7 @@ src/
     settings/            # Accessibility and local settings
     feedback/            # Voluntary local-only playtest feedback
   infrastructure/
+    audio/               # Optional original UI sound effect
     persistence/        # Versioned localStorage adapter and tests
   shared/components/   # Reusable UI
   styles/              # Responsive cozy design system
@@ -89,6 +90,7 @@ npm run typecheck
 npm test
 npm run build
 npm run check
+npm run verify:release
 ```
 
 Tài liệu B06/B07: [Playtest protocol](docs/PLAYTEST_PROTOCOL_B06.md) · [Release Candidate checklist](docs/RELEASE_CANDIDATE_B07.md).\n\n## Luật đóng góp
