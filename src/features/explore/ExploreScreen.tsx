@@ -1,4 +1,13 @@
 import { useState } from 'react';
+import {
+  chooseBackdrop,
+  createGardenStudio,
+  GARDEN_BACKDROPS,
+  GARDEN_COMPANIONS,
+  GARDEN_DECORATIONS,
+  toggleCompanion,
+  toggleDecoration,
+} from '../../domain/creativity/gardenStudio';
 import { PageHeader } from '../../shared/components/PageHeader';
 
 const GARDEN_SPOTS = [
@@ -51,6 +60,7 @@ const GARDEN_SPOTS = [
 export function ExploreScreen() {
   const [moments, setMoments] = useState<Record<string, number>>({});
   const [discovery, setDiscovery] = useState('Khu vườn còn nhiều điều nhỏ bé đang chờ bạn để ý.');
+  const [studio, setStudio] = useState(() => createGardenStudio());
 
   function lookAround(spotId: string) {
     const spot = GARDEN_SPOTS.find((item) => item.id === spotId);
@@ -67,6 +77,97 @@ export function ExploreScreen() {
         title="Những góc nhỏ trong vườn"
         description="Không có bản đồ nhiệm vụ. Chỉ là vài nơi xinh xắn để ghé qua khi bạn tò mò."
       />
+
+      <section className="garden-studio-card">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">GÓC SÁNG TẠO</p>
+            <h2>Sắp một góc vườn theo ý bạn</h2>
+          </div>
+          <span className="soft-tag">Thích thì đổi, không có mẫu đúng</span>
+        </div>
+
+        <div className="studio-print-area">
+          <div className={`studio-stage studio-backdrop-${studio.backdrop}`} role="img" aria-label="Góc vườn do bạn tự sắp đặt">
+            <span className="studio-sun" aria-hidden="true" />
+            <div className="studio-decorations" aria-hidden="true">
+              {GARDEN_DECORATIONS.filter((item) => studio.decorations.includes(item.id)).map((item, index) => (
+                <span className={`studio-decoration studio-decoration-${index + 1}`} key={item.id}>{item.emoji}</span>
+              ))}
+            </div>
+            <div className="studio-companions" aria-hidden="true">
+              {GARDEN_COMPANIONS.filter((pet) => studio.companions.includes(pet.id)).map((pet) => (
+                <span className={`studio-companion studio-companion-${pet.id}`} key={pet.id} title={pet.name}>{pet.emoji}</span>
+              ))}
+              {studio.companions.length === 0 && <span className="studio-empty">Một góc vườn yên bình 🌿</span>}
+            </div>
+            <span className="studio-caption">Góc nhỏ của riêng bạn ✿</span>
+          </div>
+        </div>
+
+        <div className="studio-controls">
+          <div className="studio-control-group">
+            <strong>Chọn khung cảnh</strong>
+            <div className="studio-choice-row">
+              {GARDEN_BACKDROPS.map((backdrop) => (
+                <button
+                  aria-pressed={studio.backdrop === backdrop.id}
+                  className={studio.backdrop === backdrop.id ? 'studio-choice studio-choice-active' : 'studio-choice'}
+                  key={backdrop.id}
+                  type="button"
+                  onClick={() => setStudio((current) => chooseBackdrop(current, backdrop.id))}
+                >
+                  {backdrop.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="studio-control-group">
+            <strong>Thêm hoặc bớt đồ trang trí</strong>
+            <div className="studio-choice-row">
+              {GARDEN_DECORATIONS.map((item) => (
+                <button
+                  aria-pressed={studio.decorations.includes(item.id)}
+                  className={studio.decorations.includes(item.id) ? 'studio-choice studio-choice-active' : 'studio-choice'}
+                  key={item.id}
+                  type="button"
+                  onClick={() => setStudio((current) => toggleDecoration(current, item.id))}
+                >
+                  <span aria-hidden="true">{item.emoji}</span> {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="studio-control-group">
+            <strong>Mời bạn nhỏ vào khung hình</strong>
+            <div className="studio-choice-row">
+              {GARDEN_COMPANIONS.map((pet) => (
+                <button
+                  aria-pressed={studio.companions.includes(pet.id)}
+                  className={studio.companions.includes(pet.id) ? 'studio-choice studio-choice-active' : 'studio-choice'}
+                  key={pet.id}
+                  type="button"
+                  onClick={() => setStudio((current) => toggleCompanion(current, pet.id))}
+                >
+                  <span aria-hidden="true">{pet.emoji}</span> {pet.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="studio-actions">
+            <button className="button button-soft" type="button" onClick={() => setStudio(createGardenStudio())}>
+              Đặt lại góc vườn
+            </button>
+            <button className="button button-primary" type="button" onClick={() => window.print()}>
+              In / lưu góc vườn
+            </button>
+          </div>
+          <p className="studio-hint">Bạn có thể thay đổi bất cứ lúc nào. Bản sắp đặt hiện chỉ tồn tại trong lần ghé màn hình này.</p>
+        </div>
+      </section>
 
       <section className="discovery-note" aria-live="polite">
         <span aria-hidden="true">🔎</span>
