@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { getPopMessage, popBubble, resetBubbles, STARTING_BUBBLES } from '../../domain/play/bubbles';
+import { useGame } from '../../application/game/GameProvider';
+import { playBubblePop } from '../../infrastructure/audio/playfulSounds';
 import { PageHeader } from '../../shared/components/PageHeader';
 
 interface BubbleGameState {
@@ -10,7 +12,7 @@ interface BubbleGameState {
 
 const INITIAL_MESSAGE = 'Chạm thử một bong bóng nhé. Không có điểm số hay đồng hồ — chỉ có những tiếng “bụp” vui tai.';
 
-export function PlayScreen() {
+export function PlayScreen() {\n  const { state } = useGame();
   const [game, setGame] = useState<BubbleGameState>(() => ({
     remaining: resetBubbles(),
     poppedCount: 0,
