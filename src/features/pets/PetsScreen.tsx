@@ -14,11 +14,12 @@ export function PetsScreen() {
       <div className="pet-gallery">
         {SPIRIT_PETS.map((pet) => (
           <article className="pet-gallery-card" key={pet.id}>
-            <PetPortrait emoji={pet.emoji} name={pet.name} className="gallery-portrait" />
+            <PetPortrait emoji={pet.emoji} name={pet.name} petId={pet.id} className="gallery-portrait" />
             <div className="pet-gallery-copy">
               <p className="eyebrow">{pet.subtitle}</p>
               <h2>{pet.name}</h2>
               <p>{pet.personality}</p>
+              <div className="motion-description"><strong>Cách bạn ấy chuyển động:</strong> {pet.motionDescription}</div>
               <div className="magical-quirk">
                 <span aria-hidden="true">✨</span>
                 <span>{pet.magicalQuirk}</span>
