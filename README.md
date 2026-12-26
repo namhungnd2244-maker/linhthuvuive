@@ -91,7 +91,7 @@ npm run build
 npm run check
 ```
 
-## Luật đóng góp
+Tài liệu B06/B07: [Playtest protocol](docs/PLAYTEST_PROTOCOL_B06.md) · [Release Candidate checklist](docs/RELEASE_CANDIDATE_B07.md).\n\n## Luật đóng góp
 
 - Tính năng phải tạo ra một khoảnh khắc vui cụ thể.
 - Người chơi luôn được bỏ qua và dừng tự do.
