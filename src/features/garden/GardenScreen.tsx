@@ -78,7 +78,7 @@ export function GardenScreen() {
                   moment.petId === pet.id ? 'living-pet-active' : '',
                   moment.petId === pet.id && moment.gesture ? `gesture-${moment.gesture}` : '',
                 ].filter(Boolean).join(' ')}
-                key={pet.id}
+                key={`${pet.id}:${moment.petId === pet.id ? moment.id : 'idle'}`}
               >
                 {pet.emoji}
               </span>
