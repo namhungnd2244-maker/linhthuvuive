@@ -6,11 +6,11 @@ Nguồn sự thật sản phẩm duy nhất: [Hiến chương Linh Thú Viên](d
 
 ## Trạng thái hiện tại
 
-- B00 — Project Framework: dựng khung kiến trúc, trạng thái ứng dụng và các màn hình chính.
-- Đây là **prototype framework**, chưa phải MVP gameplay hoàn chỉnh.
+- B00 — Project Framework: có app shell, navigation, domain catalog, reducer, local persistence, các màn hình chính, unit tests và CI workflow.
+- Màn hình khu vườn có tương tác phản hồi bằng chữ ở mức prototype; chưa có AI/animation pet simulation hay asset sản xuất.
+- Đây là **prototype framework**, chưa phải MVP gameplay hoàn chỉnh và chưa có bằng chứng playtest.
 - Local-first; chưa có backend, tài khoản, đồng bộ đám mây hoặc multiplayer.
 - Hình linh thú dùng emoji/CSS tạm thời; chưa phải asset sản xuất.
-- Chưa có bằng chứng playtest về mức độ vui.
 
 ## Cấu trúc mã nguồn
 
@@ -19,18 +19,20 @@ src/
   app/                 # App composition and navigation
   application/game/    # React context and application state
   domain/
-    game/              # Pure state, actions, reducer
+    game/              # Pure state, actions, reducer and tests
     pets/              # Pet types and catalog
   features/
-    garden/            # Garden and first companion interaction
+    garden/            # Garden and starter companion interactions
     pets/              # Companion book
-    explore/           # Garden areas
-    play/              # Mini-game hub
-    settings/          # Preferences and local data controls
+    explore/            # Garden areas
+    play/               # Mini-game hub
+    settings/            # Preferences and local data controls
   infrastructure/
-    persistence/       # Versioned localStorage adapter
+    persistence/        # Versioned localStorage adapter and tests
   shared/components/   # Reusable UI components
   styles/              # Design system and responsive layout
+vitest.config.ts
+.github/workflows/ci.yml
 ```
 
 ## Quyết định kiến trúc
@@ -47,8 +49,8 @@ src/
 
 | Khối | Phạm vi | Trạng thái |
 |---|---|---|
-| B00 — Project Framework | App shell, domain, state, persistence, navigation, các màn hình, tests, CI | Đang dựng |
-| B01 — First Joy Loop | Sói Xám Bạc có hành vi nền và tương tác vui | Chưa triển khai |
+| B00 — Project Framework | App shell, domain, state, persistence, navigation, màn hình, tests, CI | Đang dựng |
+| B01 — First Joy Loop | Hoàn thiện hành vi nền, hoạt ảnh và cảm giác tương tác với Sói Xám Bạc; playtest | Chưa triển khai |
 | B02 — Pet Personalities | Cáo Mây, Gấu Trúc Bông và cá tính riêng | Chưa triển khai |
 | B03 — Mini-games | Hai trò ngắn, dễ học, không phạt khi thua | Chưa triển khai |
 | B04 — Garden Creativity | Trang trí, thử/hoàn tác và lưu bố cục | Chưa triển khai |
