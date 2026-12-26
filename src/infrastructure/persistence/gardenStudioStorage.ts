@@ -52,7 +52,7 @@ export function loadGardenStudio(storage: StoragePort | null = getBrowserStorage
 
 export function saveGardenStudio(
   state: GardenStudioState,
-  storage: StoragePort | null,
+  storage: StoragePort | null = getBrowserStorage(),
 ): boolean {
   if (!storage) return false;
   try {
