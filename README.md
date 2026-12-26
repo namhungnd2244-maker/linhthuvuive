@@ -1,64 +1,74 @@
 # Linh Thú Viên — Linh Thú Vui
 
-**North Star duy nhất: VUI VẺ LÀ SỐ 1.**
+> **LUẬT TỐI CAO: VUI VẺ LÀ SỐ 1.**
 
-Nguồn sự thật sản phẩm duy nhất: [Hiến chương Linh Thú Viên](docs/LINH_THU_VIEN_HIEN_CHUONG_VUI_VE.md). README này mô tả cấu trúc kỹ thuật và kế hoạch triển khai, không tạo luật sản phẩm song song.
+Nguồn sự thật sản phẩm duy nhất: [Hiến chương v3.0](docs/LINH_THU_VIEN_HIEN_CHUONG_VUI_VE.md). README này chỉ mô tả kỹ thuật và trạng thái triển khai.
 
-## Trạng thái hiện tại
+## Sản phẩm là gì?
 
-- B00 — Project Framework: có app shell, navigation, domain catalog, reducer, local persistence, các màn hình chính, unit tests và CI workflow.
-- Màn hình khu vườn có tương tác phản hồi bằng chữ ở mức prototype; chưa có AI/animation pet simulation hay asset sản xuất.
-- Đây là **prototype framework**, chưa phải MVP gameplay hoàn chỉnh và chưa có bằng chứng playtest.
-- Local-first; chưa có backend, tài khoản, đồng bộ đám mây hoặc multiplayer.
-- Hình linh thú dùng emoji/CSS tạm thời; chưa phải asset sản xuất.
+Một khu vườn kỳ diệu nơi linh thú có cá tính riêng, tự tạo ra những khoảnh khắc đáng yêu và mời người chơi chơi cùng. Không có nghĩa vụ đăng nhập, nhiệm vụ ngày, điểm số, cấp bậc hoặc hình phạt khi nghỉ.
+
+**Lõi trải nghiệm:** vui chơi · tò mò · sáng tạo · gắn bó · chinh phục nhẹ · bình yên.
+
+## Trạng thái
+
+- Framework React + Vite + TypeScript.
+- Ba linh thú: Sói Xám Bạc, Cáo Mây, Nghê Con.
+- Mỗi linh thú có cá tính, điều kỳ diệu, hành vi nền và các tương tác có nhiều phản hồi.
+- Khu vườn có sự kiện bất ngờ tùy chọn.
+- Góc khám phá có các chi tiết tương tác.
+- Mini-game Bong Bóng Bất Ngờ chơi được; không điểm số, không thời hạn.
+- Cài đặt giảm chuyển động và lưu cục bộ.
+- **Đây là prototype có tương tác**, chưa phải game hoàn chỉnh; hình linh thú hiện dùng emoji/CSS placeholder, chưa có asset minh họa/animation sản xuất và chưa có playtest.
 
 ## Cấu trúc mã nguồn
 
 ```text
 src/
   app/                 # App composition and navigation
-  application/game/    # React context and application state
+  application/game/    # React context and preferences
   domain/
-    game/              # Pure state, actions, reducer and tests
-    pets/              # Pet types and catalog
+    game/              # State, reducer and tests
+    pets/              # Pet contracts, catalog and tests
   features/
-    garden/            # Garden and starter companion interactions
-    pets/              # Companion book
-    explore/            # Garden areas
-    play/               # Mini-game hub
-    settings/            # Preferences and local data controls
+    garden/            # Living garden and pet interactions
+    pets/              # Spirit creature gallery
+    explore/           # Optional garden discoveries
+    play/               # Bubble-popping mini-game
+    settings/            # Accessibility and local settings
   infrastructure/
     persistence/        # Versioned localStorage adapter and tests
-  shared/components/   # Reusable UI components
-  styles/              # Design system and responsive layout
+  shared/components/   # Reusable UI
+  styles/              # Responsive cozy design system
 vitest.config.ts
 .github/workflows/ci.yml
 ```
 
 ## Quyết định kiến trúc
 
-1. Local-first; không cần tài khoản.
-2. Domain logic độc lập với React/UI.
-3. Mỗi khu vực sản phẩm là một module riêng.
-4. Chỉ lưu lựa chọn linh thú và cài đặt; không có thanh đói, năng lượng, streak hoặc chỉ số suy giảm.
-5. Không gacha, leaderboard, pay-to-win, nhiệm vụ ngày, timer ép buộc hay FOMO.
-6. Có hỗ trợ bàn phím, chạm và reduced-motion.
-7. Nghệ thuật linh thú hiện là placeholder, thay bằng asset đã duyệt sau.
+1. Local-first, không tài khoản/backend trong MVP.
+2. Domain data tách khỏi React components.
+3. Linh thú là nhân vật hư cấu, không phải AI assistant hoặc công cụ đo hiệu suất người chơi.
+4. Không có cấp D–SSS, dấu ấn, XP, khóa/mở linh thú, hunger, energy, streak hoặc quest.
+5. Ba linh thú khởi đầu đều hiện diện; không gacha, mua, săn bắt hoặc hiến tế.
+6. Hành vi có biến thể, nhưng không có timer/FOMO hoặc lời trách người chơi vắng mặt.
+7. Có bàn phím, touch, focus-visible và reduced-motion.
+8. Emoji/CSS là placeholder; mọi asset sản xuất cần được duyệt tính nhất quán.
 
 ## Kế hoạch theo khối
 
 | Khối | Phạm vi | Trạng thái |
 |---|---|---|
-| B00 — Project Framework | App shell, domain, state, persistence, navigation, màn hình, tests, CI | Đang dựng |
-| B01 — First Joy Loop | Hoàn thiện hành vi nền, hoạt ảnh và cảm giác tương tác với Sói Xám Bạc; playtest | Chưa triển khai |
-| B02 — Pet Personalities | Cáo Mây, Gấu Trúc Bông và cá tính riêng | Chưa triển khai |
-| B03 — Mini-games | Hai trò ngắn, dễ học, không phạt khi thua | Chưa triển khai |
-| B04 — Garden Creativity | Trang trí, thử/hoàn tác và lưu bố cục | Chưa triển khai |
-| B05 — Feel & Accessibility | Âm thanh, chuyển động và polish | Chưa triển khai |
-| B06 — Joy Validation | Playtest tự nguyện và Joy Rating | Chưa triển khai |
-| B07 — Release Candidate | Regression, privacy review, GO/NO-GO | Chưa triển khai |
+| B00 — Foundation | App shell, domain, state, persistence, responsive layout, tests, CI | Đã dựng |
+| B01 — Living Garden | Hành vi nền tự nhiên, phản hồi tương tác giàu biểu cảm, nhịp hoạt ảnh | Đang prototype |
+| B02 — Three Personalities | Hoàn thiện khác biệt hành vi Sói, Cáo, Nghê | Đang prototype |
+| B03 — Playful Mini-game | Hoàn thiện Bong Bóng Bất Ngờ; thử thêm một trò nếu thật sự vui | Đã có bản chơi thử đầu |
+| B04 — Curiosity & Creativity | Khám phá chi tiết, trang trí và chụp ảnh tự do | Một phần |
+| B05 — Feel & Accessibility | Asset, âm thanh tùy chọn, giảm chuyển động, polish | Chưa hoàn thành |
+| B06 — Joy Playtest | Quan sát người chơi, phản hồi tự nguyện, sửa yếu tố nhàm/khó chịu | Chưa bắt đầu |
+| B07 — Release Candidate | Regression, dữ liệu, privacy, QA và GO/NO-GO | Chưa bắt đầu |
 
-B00 không đồng nghĩa gameplay đã hoàn thành. Không tự động chuyển khối.
+Không tuyên bố “đã vui” khi chưa playtest với người thật. Không thêm tính năng chỉ để tăng thời gian ở lại.
 
 ## Chạy local
 
@@ -78,6 +88,10 @@ npm run build
 npm run check
 ```
 
-## Quy tắc đóng góp
+## Luật đóng góp
 
-Mỗi tính năng phải chỉ ra khoảnh khắc vui cụ thể; cho phép bỏ qua và dừng tự do; không gây tội lỗi hoặc áp lực. Không tuyên bố game “đã vui” khi chưa có playtest.
+- Tính năng phải tạo ra một khoảnh khắc vui cụ thể.
+- Người chơi luôn được bỏ qua và dừng tự do.
+- Không tự ý thêm AI assistant, học tập bắt buộc, cấp bậc, nhiệm vụ, tracking, monetization hoặc social chat.
+- Nếu một tính năng không làm linh thú có hồn hơn hoặc trải nghiệm vui hơn, không xây.
+- Hiến chương là nguồn sự thật duy nhất; README không được tạo chính sách sản phẩm song song.
