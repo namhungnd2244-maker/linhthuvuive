@@ -2,22 +2,38 @@ import { useState } from 'react';
 import { getPopMessage, popBubble, resetBubbles, STARTING_BUBBLES } from '../../domain/play/bubbles';
 import { PageHeader } from '../../shared/components/PageHeader';
 
+interface BubbleGameState {
+  readonly remaining: string[];
+  readonly poppedCount: number;
+  readonly message: string;
+}
+
+const INITIAL_MESSAGE = 'Chạm thử một bong bóng nhé. Không có điểm số hay đồng hồ — chỉ có những tiếng “bụp” vui tai.';
+
 export function PlayScreen() {
-  const [remaining, setRemaining] = useState<string[]>(() => resetBubbles());
-  const [poppedCount, setPoppedCount] = useState(0);
-  const [message, setMessage] = useState('Chạm thử một bong bóng nhé. Không có điểm số hay đồng hồ — chỉ có những tiếng “bụp” vui tai.');
+  const [game, setGame] = useState<BubbleGameState>(() => ({
+    remaining: resetBubbles(),
+    poppedCount: 0,
+    message: INITIAL_MESSAGE,
+  }));
 
   function pop(id: string) {
-    if (!remaining.includes(id)) return;
-    setRemaining((current) => popBubble(current, id));
-    setMessage(getPopMessage(poppedCount));
-    setPoppedCount((count) => count + 1);
+    setGame((current) => {
+      if (!current.remaining.includes(id)) return current;
+      return {
+        remaining: popBubble(current.remaining, id),
+        poppedCount: current.poppedCount + 1,
+        message: getPopMessage(current.poppedCount),
+      };
+    });
   }
 
   function blowMore() {
-    setRemaining(resetBubbles());
-    setPoppedCount(0);
-    setMessage('Một làn bong bóng mới bay vào vườn. Bạn chơi tiếp hay chỉ ngắm thôi cũng được!');
+    setGame({
+      remaining: resetBubbles(),
+      poppedCount: 0,
+      message: 'Một làn bong bóng mới bay vào vườn. Bạn chơi tiếp hay chỉ ngắm thôi cũng được!',
+    });
   }
 
   return (
@@ -30,8 +46,8 @@ export function PlayScreen() {
 
       <section className="bubble-game-card">
         <div className="bubble-sky">
-          {remaining.length > 0 ? (
-            STARTING_BUBBLES.filter((bubble) => remaining.includes(bubble.id)).map((bubble, index) => (
+          {game.remaining.length > 0 ? (
+            STARTING_BUBBLES.filter((bubble) => game.remaining.includes(bubble.id)).map((bubble, index) => (
               <button
                 className={`play-bubble play-bubble-${index + 1}`}
                 key={bubble.id}
@@ -51,7 +67,7 @@ export function PlayScreen() {
           )}
         </div>
         <div className="bubble-game-footer">
-          <p aria-live="polite">{message}</p>
+          <p aria-live="polite">{game.message}</p>
           <button className="button button-primary" type="button" onClick={blowMore}>
             🫧 Thổi thêm bong bóng
           </button>
