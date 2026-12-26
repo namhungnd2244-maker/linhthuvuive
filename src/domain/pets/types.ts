@@ -1,8 +1,7 @@
-export type PetAvailability = 'starter' | 'planned';
-
-export interface PetInteraction {
+export interface PetAction {
   readonly id: string;
   readonly label: string;
+  readonly emoji: string;
   readonly responses: readonly string[];
 }
 
@@ -12,7 +11,8 @@ export interface SpiritPet {
   readonly subtitle: string;
   readonly emoji: string;
   readonly personality: string;
-  readonly introduction: string;
-  readonly availability: PetAvailability;
-  readonly interactions: readonly PetInteraction[];
+  readonly magicalQuirk: string;
+  readonly likes: readonly string[];
+  readonly idleBehaviors: readonly string[];
+  readonly actions: readonly PetAction[];
 }
