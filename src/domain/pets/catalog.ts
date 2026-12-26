@@ -6,6 +6,8 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
     name: 'Sói Xám Bạc',
     subtitle: 'Người bạn điềm tĩnh',
     emoji: '🐺',
+    motionStyle: 'calm',
+    idleGesture: 'wander',
     personality: 'Ấm áp, tò mò và đôi lúc vụng về.',
     magicalQuirk: 'Bộ lông bắt ánh trăng; mỗi bước chân để lại một đốm sáng bé xíu.',
     likes: ['Đi dạo dưới nắng', 'Nhặt lá', 'Quả bóng mềm'],
@@ -18,6 +20,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
     actions: [
       {
         id: 'gentle-pat',
+        gesture: 'nuzzle',
         label: 'Vuốt ve',
         emoji: '🐾',
         responses: [
@@ -28,6 +31,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
       },
       {
         id: 'play-ball',
+        gesture: 'bound',
         label: 'Chơi bóng',
         emoji: '⚽',
         responses: [
@@ -38,6 +42,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
       },
       {
         id: 'walk-together',
+        gesture: 'wander',
         label: 'Đi dạo',
         emoji: '🌿',
         responses: [
@@ -53,6 +58,8 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
     name: 'Cáo Mây',
     subtitle: 'Cô bạn tinh nghịch',
     emoji: '🦊',
+    motionStyle: 'mischief',
+    idleGesture: 'peek',
     personality: 'Nhanh nhẹn, hiếu kỳ và rất thích bày trò.',
     magicalQuirk: 'Có thể tan thành một cụm mây nhỏ, nhưng chiếc đuôi thường quên biến mất.',
     likes: ['Bong bóng', 'Trốn tìm', 'Đom đóm'],
@@ -65,6 +72,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
     actions: [
       {
         id: 'peekaboo',
+        gesture: 'peek',
         label: 'Trốn tìm',
         emoji: '🙈',
         responses: [
@@ -75,6 +83,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
       },
       {
         id: 'bubbles',
+        gesture: 'cloud-pop',
         label: 'Thổi bong bóng',
         emoji: '🫧',
         responses: [
@@ -85,6 +94,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
       },
       {
         id: 'chase-leaf',
+        gesture: 'pounce',
         label: 'Đuổi chiếc lá',
         emoji: '🍃',
         responses: [
@@ -100,6 +110,8 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
     name: 'Nghê Con',
     subtitle: 'Người gác cổng vui tính',
     emoji: '🦁',
+    motionStyle: 'guardian',
+    idleGesture: 'greet',
     personality: 'Hiếu khách, hay cười và thích làm ra vẻ nghiêm trang.',
     magicalQuirk: 'Bức tượng nhỏ ở cổng vườn có thể thức dậy để đón những người bạn.',
     likes: ['Chào hỏi', 'Bắt chước', 'Nằm trước cổng'],
@@ -112,6 +124,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
     actions: [
       {
         id: 'welcome',
+        gesture: 'greet',
         label: 'Chào bạn',
         emoji: '👋',
         responses: [
@@ -122,6 +135,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
       },
       {
         id: 'copy-pose',
+        gesture: 'mirror-pose',
         label: 'Bắt chước',
         emoji: '🪞',
         responses: [
@@ -132,6 +146,7 @@ export const SPIRIT_PETS: readonly SpiritPet[] = [
       },
       {
         id: 'belly-rest',
+        gesture: 'settle',
         label: 'Nghỉ một chút',
         emoji: '☁️',
         responses: [
