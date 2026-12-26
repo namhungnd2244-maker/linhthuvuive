@@ -1,34 +1,50 @@
 import { useState } from 'react';
+import { getNextGardenMoment } from '../../domain/pets/gardenMoments';
 import { SPIRIT_PETS } from '../../domain/pets/catalog';
 import type { PetAction, SpiritPet } from '../../domain/pets/types';
 import { PageHeader } from '../../shared/components/PageHeader';
 import { PetPortrait } from '../../shared/components/PetPortrait';
+import './garden-moments.css';
 
 interface GardenMoment {
+  id: string;
+  petId: string | null;
   petName: string;
+  emoji: string | null;
   text: string;
 }
 
+const WELCOME_MOMENT: GardenMoment = {
+  id: 'welcome',
+  petId: null,
+  petName: 'Khu vườn',
+  emoji: null,
+  text: 'Gió đang khẽ lay những bông hoa. Ba người bạn nhỏ đang ở quanh đây — bạn cứ thong thả ngắm nhé.',
+};
+
 export function GardenScreen() {
   const [actionCounts, setActionCounts] = useState<Record<string, number>>({});
-  const [moment, setMoment] = useState<GardenMoment>({
-    petName: 'Khu vườn',
-    text: 'Gió đang khẽ lay những bông hoa. Ba người bạn nhỏ đang ở quanh đây — bạn cứ thong thả ngắm nhé.',
-  });
+  const [moment, setMoment] = useState<GardenMoment>(WELCOME_MOMENT);
 
   function playWith(pet: SpiritPet, action: PetAction) {
     const key = `${pet.id}:${action.id}`;
     const nextIndex = actionCounts[key] ?? 0;
     const response = action.responses[nextIndex % action.responses.length] ?? action.responses[0]!;
 
-    setMoment({ petName: pet.name, text: response });
+    setMoment({
+      id: `action:${key}:${nextIndex}`,
+      petId: pet.id,
+      petName: pet.name,
+      emoji: pet.emoji,
+      text: response,
+    });
     setActionCounts((current) => ({ ...current, [key]: nextIndex + 1 }));
   }
 
   function findASurprise() {
-    const pet = SPIRIT_PETS[Math.floor(Math.random() * SPIRIT_PETS.length)]!;
-    const behavior = pet.idleBehaviors[Math.floor(Math.random() * pet.idleBehaviors.length)]!;
-    setMoment({ petName: 'Một chuyện nhỏ trong vườn', text: behavior });
+    const nextMoment = getNextGardenMoment(SPIRIT_PETS, moment.id);
+    if (!nextMoment) return;
+    setMoment(nextMoment);
   }
 
   return (
@@ -50,7 +66,10 @@ export function GardenScreen() {
           <span className="garden-flower flower-right" aria-hidden="true">✿</span>
           <div className="living-pets" aria-hidden="true">
             {SPIRIT_PETS.map((pet, index) => (
-              <span className={`living-pet living-pet-${index + 1}`} key={pet.id}>
+              <span
+                className={`living-pet living-pet-${index + 1}${moment.petId === pet.id ? ' living-pet-active' : ''}`}
+                key={pet.id}
+              >
                 {pet.emoji}
               </span>
             ))}
@@ -58,10 +77,16 @@ export function GardenScreen() {
           <span className="garden-sign">Một nơi để thảnh thơi 🌼</span>
         </div>
 
-        <div className="garden-moment-panel">
+        <div className="garden-moment-panel" aria-live="polite">
           <span className="moment-sparkle" aria-hidden="true">✦</span>
-          <p className="eyebrow">{moment.petName}</p>
-          <p className="garden-moment-text" aria-live="polite">{moment.text}</p>
+          {moment.emoji && (
+            <p className="garden-moment-attribution">
+              <span aria-hidden="true">{moment.emoji}</span>
+              {moment.petName}
+            </p>
+          )}
+          {!moment.emoji && <p className="eyebrow">{moment.petName}</p>}
+          <p className="garden-moment-text">{moment.text}</p>
           <button className="button button-soft" type="button" onClick={findASurprise}>
             <span aria-hidden="true">✨</span> Xem một chuyện bất ngờ
           </button>
@@ -79,7 +104,10 @@ export function GardenScreen() {
 
         <div className="garden-friends-grid">
           {SPIRIT_PETS.map((pet) => (
-            <article className="garden-friend-card" key={pet.id}>
+            <article
+              className={`garden-friend-card${moment.petId === pet.id ? ' garden-friend-card-active' : ''}`}
+              key={pet.id}
+            >
               <div className="friend-card-top">
                 <PetPortrait emoji={pet.emoji} name={pet.name} className="friend-portrait" />
                 <div>
