@@ -14,6 +14,7 @@ describe('spirit pet catalog', () => {
     for (const pet of SPIRIT_PETS) {
       expect(pet.personality.length).toBeGreaterThan(10);
       expect(pet.magicalQuirk.length).toBeGreaterThan(10);
+      expect(pet.motionDescription.length).toBeGreaterThan(30);
       expect(pet.idleBehaviors.length).toBeGreaterThanOrEqual(3);
       expect(pet.actions.length).toBeGreaterThanOrEqual(2);
     }
