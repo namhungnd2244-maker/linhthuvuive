@@ -63,7 +63,7 @@ export function SettingsScreen() {
 
       <section className="settings-card">
         <h2>Dữ liệu trên thiết bị</h2>
-        <p className="muted">Prototype chưa có tài khoản hoặc đồng bộ đám mây. Hiện chỉ lưu lựa chọn giảm chuyển động trên trình duyệt.</p>
+        <p className="muted">Prototype chưa có tài khoản hoặc đồng bộ đám mây. Chỉ lưu lựa chọn giảm chuyển động và góc vườn mà bạn chủ động bấm lưu, trên trình duyệt này.</p>
         <div className="settings-actions">
           <button className="button button-primary" type="button" onClick={exportData}>
             Xuất cài đặt
