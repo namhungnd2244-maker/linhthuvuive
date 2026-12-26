@@ -1,33 +1,46 @@
 import { useState } from 'react';
-import { useGame } from '../../application/game/GameProvider';
-import { getPetById } from '../../domain/pets/catalog';
+import { SPIRIT_PETS } from '../../domain/pets/catalog';
+import type { PetAction, SpiritPet } from '../../domain/pets/types';
 import { PageHeader } from '../../shared/components/PageHeader';
 import { PetPortrait } from '../../shared/components/PetPortrait';
 
-export function GardenScreen() {
-  const { state } = useGame();
-  const pet = getPetById(state.selectedPetId);
-  const [responseIndex, setResponseIndex] = useState(0);
-  const [lastMoment, setLastMoment] = useState(
-    'Khu vườn đang yên bình. Bạn có thể ngắm cảnh hoặc bắt đầu một tương tác nhỏ.',
-  );
+interface GardenMoment {
+  petName: string;
+  text: string;
+}
 
-  function interact(responses: readonly string[]) {
-    if (responses.length === 0) return;
-    setLastMoment(responses[responseIndex % responses.length] ?? responses[0]!);
-    setResponseIndex((current) => current + 1);
+export function GardenScreen() {
+  const [actionCounts, setActionCounts] = useState<Record<string, number>>({});
+  const [moment, setMoment] = useState<GardenMoment>({
+    petName: 'Khu vườn',
+    text: 'Gió đang khẽ lay những bông hoa. Ba người bạn nhỏ đang ở quanh đây — bạn cứ thong thả ngắm nhé.',
+  });
+
+  function playWith(pet: SpiritPet, action: PetAction) {
+    const key = `${pet.id}:${action.id}`;
+    const nextIndex = actionCounts[key] ?? 0;
+    const response = action.responses[nextIndex % action.responses.length] ?? action.responses[0]!;
+
+    setMoment({ petName: pet.name, text: response });
+    setActionCounts((current) => ({ ...current, [key]: nextIndex + 1 }));
+  }
+
+  function findASurprise() {
+    const pet = SPIRIT_PETS[Math.floor(Math.random() * SPIRIT_PETS.length)]!;
+    const behavior = pet.idleBehaviors[Math.floor(Math.random() * pet.idleBehaviors.length)]!;
+    setMoment({ petName: 'Một chuyện nhỏ trong vườn', text: behavior });
   }
 
   return (
     <div className="screen-stack">
       <PageHeader
-        kicker="GÓC NHỎ CỦA BẠN"
-        title="Khu vườn bình yên"
-        description="Không có nhiệm vụ phải hoàn thành. Hôm nay mình chơi theo cách bạn thích nhé."
+        kicker="BẠN GHÉ VƯỜN RỒI!"
+        title="Chào mừng về nhà"
+        description="Không có việc gì phải hoàn thành. Hãy chơi, ngắm nhìn hoặc chỉ ở đây một chút."
       />
 
-      <section className="garden-card">
-        <div className="garden-art" aria-label="Minh họa khu vườn xanh với Sói Xám Bạc">
+      <section className="garden-welcome-card">
+        <div className="living-garden" aria-label="Khu vườn nắng ấm của ba linh thú">
           <span className="garden-sun" aria-hidden="true" />
           <span className="garden-cloud cloud-left" aria-hidden="true" />
           <span className="garden-cloud cloud-right" aria-hidden="true" />
@@ -35,46 +48,71 @@ export function GardenScreen() {
           <span className="garden-hill hill-two" aria-hidden="true" />
           <span className="garden-flower flower-left" aria-hidden="true">✿</span>
           <span className="garden-flower flower-right" aria-hidden="true">✿</span>
-          <PetPortrait emoji={pet.emoji} name={pet.name} className="garden-pet" />
-          <span className="garden-sign">Vườn vui mỗi ngày</span>
-        </div>
-
-        <div className="garden-content">
-          <div className="pet-heading">
-            <div>
-              <p className="eyebrow">BẠN ĐỒNG HÀNH</p>
-              <h2>{pet.name}</h2>
-              <p className="muted">{pet.personality}</p>
-            </div>
-            <span className="soft-tag">Ở bên bạn</span>
-          </div>
-
-          <div className="moment-box" aria-live="polite" aria-atomic="true">
-            <span aria-hidden="true">💬</span>
-            <p>{lastMoment}</p>
-          </div>
-
-          <div className="interaction-list" aria-label="Tương tác với linh thú">
-            {pet.interactions.map((interaction) => (
-              <button
-                className="button button-primary"
-                key={interaction.id}
-                type="button"
-                onClick={() => interact(interaction.responses)}
-              >
-                {interaction.label}
-              </button>
+          <div className="living-pets" aria-hidden="true">
+            {SPIRIT_PETS.map((pet, index) => (
+              <span className={`living-pet living-pet-${index + 1}`} key={pet.id}>
+                {pet.emoji}
+              </span>
             ))}
           </div>
-          <p className="gentle-note">Tương tác chỉ để vui. Không có chỉ số nào giảm khi bạn rời vườn.</p>
+          <span className="garden-sign">Một nơi để thảnh thơi 🌼</span>
+        </div>
+
+        <div className="garden-moment-panel">
+          <span className="moment-sparkle" aria-hidden="true">✦</span>
+          <p className="eyebrow">{moment.petName}</p>
+          <p className="garden-moment-text" aria-live="polite">{moment.text}</p>
+          <button className="button button-soft" type="button" onClick={findASurprise}>
+            <span aria-hidden="true">✨</span> Xem một chuyện bất ngờ
+          </button>
+        </div>
+      </section>
+
+      <section className="garden-friends-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">NHỮNG NGƯỜI BẠN NHỎ</p>
+            <h2>Ai muốn chơi cùng bạn?</h2>
+          </div>
+          <span className="soft-tag">Cả ba đều ở đây</span>
+        </div>
+
+        <div className="garden-friends-grid">
+          {SPIRIT_PETS.map((pet) => (
+            <article className="garden-friend-card" key={pet.id}>
+              <div className="friend-card-top">
+                <PetPortrait emoji={pet.emoji} name={pet.name} className="friend-portrait" />
+                <div>
+                  <p className="eyebrow">{pet.subtitle}</p>
+                  <h3>{pet.name}</h3>
+                  <p className="friend-personality">{pet.personality}</p>
+                </div>
+              </div>
+              <p className="friend-quirk">{pet.magicalQuirk}</p>
+              <div className="friend-actions" aria-label={`Chơi cùng ${pet.name}`}>
+                {pet.actions.map((action) => (
+                  <button
+                    className="button button-primary friend-action"
+                    key={action.id}
+                    type="button"
+                    onClick={() => playWith(pet, action)}
+                    title={action.label}
+                  >
+                    <span aria-hidden="true">{action.emoji}</span>
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="small-note-card">
         <span className="note-icon" aria-hidden="true">🌿</span>
         <div>
-          <strong>Không cần vội vàng</strong>
-          <p>Bạn có thể rời đi bất cứ lúc nào. Linh thú vẫn bình yên chờ lần ghé thăm tiếp theo.</p>
+          <strong>Cứ vui theo cách của bạn</strong>
+          <p>Bạn có thể rời vườn bất cứ lúc nào. Không ai buồn, không có gì mất đi — lần sau khu vườn vẫn chào đón bạn.</p>
         </div>
       </section>
     </div>
