@@ -256,3 +256,285 @@ button:disabled { cursor: default; opacity: .7; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* LINH THÚ VIÊN 3.0 — gentle, playful garden */
+.garden-welcome-card {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(290px, .9fr);
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: 30px;
+  background: var(--cream);
+  box-shadow: var(--soft-shadow);
+}
+.living-garden {
+  position: relative;
+  isolation: isolate;
+  min-height: 390px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #d8edf0 0%, #edf3d8 64%, #b9d8ad 100%);
+}
+.living-pets {
+  position: absolute;
+  z-index: 3;
+  right: 7%;
+  bottom: 17%;
+  left: 7%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 38px);
+}
+.living-pet {
+  display: inline-block;
+  font-size: clamp(66px, 9vw, 108px);
+  line-height: 1;
+  filter: drop-shadow(0 13px 8px rgb(49 75 51 / 17%));
+  animation: pet-gentle-bob 4.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.living-pet-2 { animation-delay: -1.3s; }
+.living-pet-3 { animation-delay: -2.5s; }
+.garden-sign {
+  bottom: 5%;
+  z-index: 4;
+}
+.garden-moment-panel {
+  position: relative;
+  align-self: center;
+  padding: clamp(26px, 4vw, 44px);
+}
+.moment-sparkle {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 15px;
+  place-items: center;
+  border-radius: 13px;
+  color: #a17b35;
+  background: #fbf0d5;
+  font-size: 22px;
+}
+.garden-moment-text {
+  min-height: 92px;
+  margin: 10px 0 19px;
+  color: #526b59;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.garden-friends-section { display: flex; flex-direction: column; gap: 15px; }
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.section-heading h2 { margin: 6px 0 0; font-size: 22px; letter-spacing: -.04em; }
+.garden-friends-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.garden-friend-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: 22px;
+  background: var(--cream);
+  box-shadow: 0 10px 35px rgb(55 89 62 / 6%);
+}
+.friend-card-top { display: flex; align-items: center; gap: 12px; }
+.friend-portrait {
+  width: 76px !important;
+  height: 76px !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, #f5f7e8, #e7f1e4) !important;
+}
+.friend-portrait > span:first-child { font-size: 49px !important; }
+.friend-card-top h3 { margin: 5px 0 3px; font-size: 17px; letter-spacing: -.035em; }
+.friend-personality { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.friend-quirk {
+  min-height: 56px;
+  margin: 15px 0 13px;
+  color: #758477;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.friend-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.friend-action {
+  min-height: 38px;
+  padding: 8px 11px;
+  font-size: 10px;
+  box-shadow: none;
+}
+.friend-action span { margin-right: 4px; }
+.pet-gallery { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.pet-gallery-card {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  align-items: start;
+  gap: 19px;
+  padding: 20px;
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: 23px;
+  background: var(--cream);
+  box-shadow: 0 10px 35px rgb(55 89 62 / 6%);
+}
+.gallery-portrait {
+  width: 126px !important;
+  height: 126px !important;
+  border-radius: 30px !important;
+}
+.gallery-portrait > span:first-child { font-size: 78px !important; }
+.pet-gallery-copy h2 { margin: 5px 0 6px; font-size: 22px; }
+.pet-gallery-copy > p:not(.eyebrow) { margin: 0 0 8px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.magical-quirk {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 13px;
+  color: #78805f;
+  background: #faf6e9;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.likes-line strong { color: #55765a; }
+.idle-list { color: #738477; font-size: 11px; line-height: 1.7; }
+.idle-list ul { margin: 6px 0 0; padding-left: 18px; }
+.discovery-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 14px 18px;
+  border: 1px solid #eee5ce;
+  border-radius: 17px;
+  background: #fffaf0;
+}
+.discovery-note > span { font-size: 23px; }
+.discovery-note p { margin: 0; color: #6d7c68; font-size: 13px; line-height: 1.7; }
+.garden-spots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.garden-spot-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: 21px;
+  background: var(--cream);
+  box-shadow: 0 10px 35px rgb(55 89 62 / 5%);
+}
+.spot-art {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #f3f7e8, #e3f0e5);
+  font-size: 38px;
+}
+.spot-copy { min-width: 0; }
+.spot-copy h2 { margin: 0 0 5px; font-size: 15px; }
+.spot-copy p { margin: 0 0 10px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.spot-copy .button { min-height: 35px; padding: 7px 11px; font-size: 10px; }
+.bubble-game-card {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: 27px;
+  background: var(--cream);
+  box-shadow: var(--soft-shadow);
+}
+.bubble-sky {
+  position: relative;
+  min-height: 350px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 35px;
+  background:
+    radial-gradient(circle at 50% 15%, rgb(255 255 255 / 80%), transparent 15rem),
+    linear-gradient(180deg, #dff0ef, #eaf2d9);
+}
+.play-bubble {
+  width: 76px;
+  height: 76px;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: radial-gradient(circle at 32% 25%, white, #d7eef0 55%, #b9d9dc);
+  box-shadow: inset -7px -9px 18px rgb(95 146 151 / 14%), 0 10px 18px rgb(89 131 126 / 12%);
+  font-size: 32px;
+  cursor: pointer;
+  animation: bubble-float 3.2s ease-in-out infinite;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.play-bubble:hover { transform: scale(1.12) rotate(7deg); }
+.play-bubble:active { transform: scale(.8); }
+.bubble-finished {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #66836d;
+  text-align: center;
+}
+.bubble-finished > span:first-child { font-size: 64px; }
+.bubble-finished strong { font-size: 18px; }
+.bubble-finished > span:last-child { font-size: 12px; }
+.bubble-game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+}
+.bubble-game-footer p { margin: 0; color: #6f806f; font-size: 12px; line-height: 1.7; }
+@keyframes pet-gentle-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(-10px); }
+}
+.app-reduced-motion .living-pet,
+.app-reduced-motion .play-bubble {
+  animation: none !important;
+}
+@media (max-width: 900px) {
+  .garden-welcome-card { grid-template-columns: 1fr; }
+  .living-garden { min-height: 340px; }
+  .garden-moment-panel { padding: 25px; }
+  .garden-friends-grid { grid-template-columns: 1fr; }
+  .garden-friend-card { padding: 17px; }
+  .friend-quirk { min-height: 0; }
+}
+@media (max-width: 620px) {
+  .living-garden { min-height: 285px; }
+  .living-pets { bottom: 19%; gap: 8px; }
+  .living-pet { font-size: 68px; }
+  .garden-sign { font-size: 10px; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .pet-gallery-card { grid-template-columns: 84px minmax(0, 1fr); gap: 13px; padding: 15px; }
+  .gallery-portrait { width: 84px !important; height: 84px !important; border-radius: 22px !important; }
+  .gallery-portrait > span:first-child { font-size: 53px !important; }
+  .pet-gallery-copy h2 { font-size: 18px; }
+  .garden-spots-grid { grid-template-columns: 1fr; }
+  .garden-spot-card { gap: 12px; padding: 14px; }
+  .spot-art { width: 64px; height: 64px; font-size: 31px; }
+  .bubble-sky { min-height: 300px; padding: 22px 13px; gap: 10px; }
+  .play-bubble { width: 65px; height: 65px; font-size: 27px; }
+  .bubble-game-footer { align-items: stretch; flex-direction: column; padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-pet, .play-bubble { animation: none !important; transition: none !important; }
+}
