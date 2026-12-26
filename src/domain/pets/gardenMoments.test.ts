@@ -9,6 +9,7 @@ describe('garden moments', () => {
     expect(moment).not.toBeNull();
     expect(SPIRIT_PETS.some((pet) => pet.id === moment?.petId && pet.name === moment.petName)).toBe(true);
     expect(moment?.text.length).toBeGreaterThan(10);
+    expect(moment?.gesture).toBe(SPIRIT_PETS.find((pet) => pet.id === moment?.petId)?.idleGesture);
   });
 
   it('does not repeat the immediately previous moment when alternatives exist', () => {
