@@ -12,7 +12,8 @@ interface BubbleGameState {
 
 const INITIAL_MESSAGE = 'Chạm thử một bong bóng nhé. Không có điểm số hay đồng hồ — chỉ có những tiếng “bụp” vui tai.';
 
-export function PlayScreen() {\n  const { state } = useGame();
+export function PlayScreen() {
+  const { state } = useGame();
   const [game, setGame] = useState<BubbleGameState>(() => ({
     remaining: resetBubbles(),
     poppedCount: 0,
@@ -22,6 +23,7 @@ export function PlayScreen() {\n  const { state } = useGame();
   function pop(id: string) {
     setGame((current) => {
       if (!current.remaining.includes(id)) return current;
+      playBubblePop(state.settings.soundEffects);
       return {
         remaining: popBubble(current.remaining, id),
         poppedCount: current.poppedCount + 1,
