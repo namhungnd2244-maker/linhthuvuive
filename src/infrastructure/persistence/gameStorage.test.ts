@@ -65,6 +65,7 @@ describe('local game storage', () => {
 
     expect(parsed.product).toBe('Linh Thú Viên');
     expect(parsed.state.schemaVersion).toBe(3);
-    expect(parsed.state.settings.reducedMotion).toBe(false);\n    expect(parsed.state.settings.soundEffects).toBe(false);
+    expect(parsed.state.settings.reducedMotion).toBe(false);
+    expect(parsed.state.settings.soundEffects).toBe(false);
   });
 });
