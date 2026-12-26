@@ -13,12 +13,12 @@ export function SettingsScreen() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'linh-thu-vien-du-lieu-cuc-bo.json';
+      link.download = 'linh-thu-vien-cai-dat.json';
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      setNotice('Đã tạo bản xuất dữ liệu cục bộ.');
+      setNotice('Đã tạo bản xuất cài đặt trên thiết bị.');
     } catch {
       setNotice('Trình duyệt không hỗ trợ xuất tệp trong phiên này.');
     }
@@ -26,11 +26,11 @@ export function SettingsScreen() {
 
   function resetData() {
     const confirmed = window.confirm(
-      'Đặt lại lựa chọn linh thú và cài đặt trên thiết bị này? Hành động không thể hoàn tác.',
+      'Đặt lại cài đặt trên thiết bị này? Hành động không thể hoàn tác.',
     );
     if (!confirmed) return;
     reset();
-    setNotice('Đã đặt lại dữ liệu cục bộ. Khu vườn vẫn luôn chào đón bạn.');
+    setNotice('Đã đặt lại cài đặt. Khu vườn vẫn luôn chào đón bạn.');
   }
 
   return (
@@ -38,7 +38,7 @@ export function SettingsScreen() {
       <PageHeader
         kicker="THEO CÁCH BẠN THÍCH"
         title="Cài đặt"
-        description="Bạn có thể tùy chỉnh khả năng tiếp cận, xuất dữ liệu hoặc đặt lại dữ liệu trên thiết bị."
+        description="Một vài lựa chọn nhỏ để khu vườn dễ chịu hơn với bạn."
       />
 
       <section className="settings-card">
@@ -63,21 +63,21 @@ export function SettingsScreen() {
 
       <section className="settings-card">
         <h2>Dữ liệu trên thiết bị</h2>
-        <p className="muted">Prototype chưa có tài khoản hoặc đồng bộ đám mây. Dữ liệu chỉ được lưu cục bộ trên trình duyệt.</p>
+        <p className="muted">Prototype chưa có tài khoản hoặc đồng bộ đám mây. Hiện chỉ lưu lựa chọn giảm chuyển động trên trình duyệt.</p>
         <div className="settings-actions">
           <button className="button button-primary" type="button" onClick={exportData}>
-            Xuất dữ liệu
+            Xuất cài đặt
           </button>
           <button className="button button-danger" type="button" onClick={resetData}>
-            Đặt lại dữ liệu
+            Đặt lại
           </button>
         </div>
         <p className="notice" aria-live="polite">{notice}</p>
       </section>
 
       <section className="settings-footnote">
-        <strong>Cam kết của Linh Thú Viên</strong>
-        <p>Không có streak, nhiệm vụ ép buộc, thanh đói, năng lượng, gacha, quảng cáo chen ngang hoặc hình phạt khi bạn nghỉ chơi.</p>
+        <strong>Lời hứa của Linh Thú Viên</strong>
+        <p>Không có nhiệm vụ bắt buộc, thanh đói, năng lượng, streak, gacha, quảng cáo chen ngang hay hình phạt khi bạn nghỉ chơi.</p>
       </section>
     </div>
   );
