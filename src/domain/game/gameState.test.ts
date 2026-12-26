@@ -6,23 +6,15 @@ import {
 } from './gameState';
 
 describe('game state', () => {
-  it('starts with the silver wolf and a comfortable default', () => {
+  it('starts with only a comfort preference and no progression system', () => {
     const state = createInitialGameState();
 
-    expect(state.selectedPetId).toBe('silver-wolf');
-    expect(state.unlockedPetIds).toEqual(['silver-wolf']);
+    expect(state.schemaVersion).toBe(2);
     expect(state.settings.reducedMotion).toBe(false);
+    expect(Object.keys(state)).toEqual(['schemaVersion', 'settings']);
   });
 
-  it('allows selection only for an owned starter pet', () => {
-    const state = createInitialGameState();
-    const next = reduceGameState(state, { type: 'pet/select', petId: 'cloud-fox' });
-
-    expect(next).toBe(state);
-    expect(next.selectedPetId).toBe('silver-wolf');
-  });
-
-  it('updates accessibility preferences without creating care meters or streaks', () => {
+  it('updates accessibility preferences', () => {
     const state = createInitialGameState();
     const next = reduceGameState(state, {
       type: 'settings/reduced-motion',
@@ -30,9 +22,6 @@ describe('game state', () => {
     });
 
     expect(next.settings.reducedMotion).toBe(true);
-    expect('hunger' in next).toBe(false);
-    expect('energy' in next).toBe(false);
-    expect('streak' in next).toBe(false);
   });
 
   it('resets to the welcoming default state', () => {
@@ -45,21 +34,24 @@ describe('game state', () => {
     expect(reset).toEqual(createInitialGameState());
   });
 
-  it('sanitizes unknown or malformed saved data', () => {
-    expect(normalizeGameState({ version: 999, selectedPetId: 'dragon' })).toEqual(
-      createInitialGameState(),
-    );
-  });
-
-  it('does not allow a planned creature to become selected through storage edits', () => {
+  it('migrates the previous prototype preferences without ranks or unlocks', () => {
     const state = normalizeGameState({
       schemaVersion: 1,
       selectedPetId: 'cloud-fox',
       unlockedPetIds: ['silver-wolf', 'cloud-fox'],
-      settings: { reducedMotion: false },
+      settings: { reducedMotion: true },
     });
 
-    expect(state.selectedPetId).toBe('silver-wolf');
-    expect(state.unlockedPetIds).toEqual(['silver-wolf']);
+    expect(state).toEqual({
+      schemaVersion: 2,
+      settings: { reducedMotion: true },
+    });
+  });
+
+  it('sanitizes unknown or malformed saved data', () => {
+    expect(normalizeGameState({ schemaVersion: 99, selectedPetId: 'dragon' })).toEqual(
+      createInitialGameState(),
+    );
+    expect(normalizeGameState(null)).toEqual(createInitialGameState());
   });
 });
