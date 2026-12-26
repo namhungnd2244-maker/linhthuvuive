@@ -1,41 +1,23 @@
 import { useState } from 'react';
+import { getPopMessage, popBubble, resetBubbles, STARTING_BUBBLES } from '../../domain/play/bubbles';
 import { PageHeader } from '../../shared/components/PageHeader';
 
-const STARTING_BUBBLES = [
-  { id: 'bubble-1', emoji: '🌸', label: 'Bong bóng hoa' },
-  { id: 'bubble-2', emoji: '⭐', label: 'Bong bóng sao' },
-  { id: 'bubble-3', emoji: '🍃', label: 'Bong bóng lá' },
-  { id: 'bubble-4', emoji: '🫧', label: 'Bong bóng xà phòng' },
-  { id: 'bubble-5', emoji: '🌙', label: 'Bong bóng trăng' },
-  { id: 'bubble-6', emoji: '💛', label: 'Bong bóng trái tim' },
-] as const;
-
-const POP_MESSAGES = [
-  'Tách! Một cánh hoa bé xíu bay ra. 🌸',
-  'Bụp! Một ngôi sao lấp lánh vừa chào bạn. ⭐',
-  'Chiếc lá xoay một vòng rồi bay lên cao. 🍃',
-  'Bong bóng vỡ thành một làn sương mềm. ☁️',
-  'Một vầng trăng tí hon đang mỉm cười. 🌙',
-  'Lấp lánh! Khu vườn vừa sáng lên một chút. ✨',
-];
-
 export function PlayScreen() {
-  const [remaining, setRemaining] = useState<string[]>(STARTING_BUBBLES.map((bubble) => bubble.id));
+  const [remaining, setRemaining] = useState<string[]>(() => resetBubbles());
   const [poppedCount, setPoppedCount] = useState(0);
   const [message, setMessage] = useState('Chạm thử một bong bóng nhé. Không có điểm số hay đồng hồ — chỉ có những tiếng “bụp” vui tai.');
 
-  function popBubble(id: string) {
-    if (!remaining.includes(id)) return;
-    const bubble = STARTING_BUBBLES.find((item) => item.id === id);
-    if (!bubble) return;
-
-    setRemaining((current) => current.filter((item) => item !== id));
-    setMessage(POP_MESSAGES[poppedCount % POP_MESSAGES.length] ?? 'Một điều dễ thương vừa xuất hiện!');
-    setPoppedCount((count) => count + 1);
+  function pop(id: string) {
+    setRemaining((current) => {
+      if (!current.includes(id)) return current;
+      setMessage(getPopMessage(poppedCount));
+      setPoppedCount((count) => count + 1);
+      return popBubble(current, id);
+    });
   }
 
   function blowMore() {
-    setRemaining(STARTING_BUBBLES.map((bubble) => bubble.id));
+    setRemaining(resetBubbles());
     setPoppedCount(0);
     setMessage('Một làn bong bóng mới bay vào vườn. Bạn chơi tiếp hay chỉ ngắm thôi cũng được!');
   }
@@ -57,7 +39,7 @@ export function PlayScreen() {
                 key={bubble.id}
                 type="button"
                 aria-label={bubble.label}
-                onClick={() => popBubble(bubble.id)}
+                onClick={() => pop(bubble.id)}
               >
                 {bubble.emoji}
               </button>
