@@ -31,6 +31,15 @@ export function SettingsScreen() {
     setNotice('Đã đặt lại các lựa chọn. Khu vườn vẫn luôn chào đón bạn.');
   }
 
+  function updatePreference(key: 'reducedMotion' | 'soundEffects' | 'highContrast' | 'largeText', enabled: boolean) {
+    switch (key) {
+      case 'reducedMotion': dispatch({ type: 'settings/reduced-motion', enabled }); break;
+      case 'soundEffects': dispatch({ type: 'settings/sound-effects', enabled }); break;
+      case 'highContrast': dispatch({ type: 'settings/high-contrast', enabled }); break;
+      case 'largeText': dispatch({ type: 'settings/large-text', enabled }); break;
+    }
+  }
+
   const preferences = [
     {
       key: 'reducedMotion' as const,
