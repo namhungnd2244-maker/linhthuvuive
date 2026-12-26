@@ -127,6 +127,7 @@ export function GardenScreen() {
                 </div>
               </div>
               <p className="friend-quirk">{pet.magicalQuirk}</p>
+              <p className="friend-motion"><span aria-hidden="true">↝</span> {pet.motionDescription}</p>
               <div className="friend-actions" aria-label={`Chơi cùng ${pet.name}`}>
                 {pet.actions.map((action) => (
                   <button
