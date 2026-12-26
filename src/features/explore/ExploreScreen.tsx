@@ -8,6 +8,7 @@ import {
   toggleCompanion,
   toggleDecoration,
 } from '../../domain/creativity/gardenStudio';
+import { loadGardenStudio, saveGardenStudio } from '../../infrastructure/persistence/gardenStudioStorage';
 import { PageHeader } from '../../shared/components/PageHeader';
 
 const GARDEN_SPOTS = [
@@ -60,7 +61,8 @@ const GARDEN_SPOTS = [
 export function ExploreScreen() {
   const [moments, setMoments] = useState<Record<string, number>>({});
   const [discovery, setDiscovery] = useState('Khu vườn còn nhiều điều nhỏ bé đang chờ bạn để ý.');
-  const [studio, setStudio] = useState(() => createGardenStudio());
+  const [studio, setStudio] = useState(() => loadGardenStudio());
+  const [studioNotice, setStudioNotice] = useState('');
 
   function lookAround(spotId: string) {
     const spot = GARDEN_SPOTS.find((item) => item.id === spotId);
@@ -158,14 +160,22 @@ export function ExploreScreen() {
           </div>
 
           <div className="studio-actions">
-            <button className="button button-soft" type="button" onClick={() => setStudio(createGardenStudio())}>
+            <button className="button button-soft" type="button" onClick={() => {
+              const scene = createGardenStudio();
+              setStudio(scene);
+              setStudioNotice(saveGardenStudio(scene) ? 'Góc vườn đã được đặt lại và lưu trên thiết bị.' : 'Đã đặt lại trong phiên này; trình duyệt chưa cho phép lưu.');
+            }}>
               Đặt lại góc vườn
             </button>
-            <button className="button button-primary" type="button" onClick={() => window.print()}>
-              In / lưu góc vườn
+            <button className="button button-primary" type="button" onClick={() => setStudioNotice(saveGardenStudio(studio) ? 'Đã lưu góc vườn trên thiết bị này.' : 'Không thể lưu trong trình duyệt này; bạn vẫn có thể in cảnh.')}>
+              Lưu góc vườn
+            </button>
+            <button className="button button-soft" type="button" onClick={() => window.print()}>
+              In / lưu thành PDF
             </button>
           </div>
-          <p className="studio-hint">Bạn có thể thay đổi bất cứ lúc nào. Bản sắp đặt hiện chỉ tồn tại trong lần ghé màn hình này.</p>
+          <p className="studio-hint">Chỉ những gì bạn chủ động lưu mới được giữ trên thiết bị này. Bạn có thể đổi hoặc đặt lại bất cứ lúc nào.</p>
+          <p className="studio-hint" role="status" aria-live="polite">{studioNotice}</p>
         </div>
       </section>
 
