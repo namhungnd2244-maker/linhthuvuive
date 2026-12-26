@@ -9,6 +9,14 @@ import {
 
 export const GARDEN_STUDIO_STORAGE_KEY = 'linh-thu-vui:garden-studio:v1';
 
+function getBrowserStorage(): StoragePort | null {
+  try {
+    return typeof window === 'undefined' ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -32,7 +40,7 @@ export function normalizeGardenStudio(value: unknown): GardenStudioState {
   return { backdrop, decorations, companions };
 }
 
-export function loadGardenStudio(storage: StoragePort | null): GardenStudioState {
+export function loadGardenStudio(storage: StoragePort | null = getBrowserStorage()): GardenStudioState {
   if (!storage) return createGardenStudio();
   try {
     const serialized = storage.getItem(GARDEN_STUDIO_STORAGE_KEY);
@@ -55,7 +63,7 @@ export function saveGardenStudio(
   }
 }
 
-export function clearGardenStudio(storage: StoragePort | null): boolean {
+export function clearGardenStudio(storage: StoragePort | null = getBrowserStorage()): boolean {
   if (!storage) return false;
   try {
     storage.removeItem(GARDEN_STUDIO_STORAGE_KEY);
