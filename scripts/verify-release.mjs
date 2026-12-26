@@ -1,5 +1,4 @@
 import { access, readFile, readdir } from 'node:fs/promises';
-import { join } from 'node:path';
 
 const root = new URL('../dist/', import.meta.url);
 const required = ['index.html', 'assets'];
