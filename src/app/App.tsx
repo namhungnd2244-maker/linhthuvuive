@@ -1,57 +1,87 @@
-/**
- * Block 00 — application shell only.
- * The first playable interaction is intentionally deferred to Block 01.
- */
-export default function App() {
+import { useState } from 'react';
+import { GameProvider, useGame } from '../application/game/GameProvider';
+import { ExploreScreen } from '../features/explore/ExploreScreen';
+import { GardenScreen } from '../features/garden/GardenScreen';
+import { PetsScreen } from '../features/pets/PetsScreen';
+import { PlayScreen } from '../features/play/PlayScreen';
+import { SettingsScreen } from '../features/settings/SettingsScreen';
+import { NAVIGATION_ITEMS, type PageId } from './navigation';
+
+function AppFrame() {
+  const [activePage, setActivePage] = useState<PageId>('garden');
+  const { state } = useGame();
+
+  function renderPage() {
+    switch (activePage) {
+      case 'garden':
+        return <GardenScreen />;
+      case 'pets':
+        return <PetsScreen />;
+      case 'explore':
+        return <ExploreScreen />;
+      case 'play':
+        return <PlayScreen />;
+      case 'settings':
+        return <SettingsScreen />;
+      default: {
+        const exhaustive: never = activePage;
+        return exhaustive;
+      }
+    }
+  }
+
   return (
-    <main className="app-shell">
-      <header className="brand-header" aria-label="Linh Thú Viên">
-        <div className="brand-mark" aria-hidden="true">✿</div>
-        <div>
-          <p className="eyebrow">MỘT KHU VƯỜN NHỎ · VÔ VÀN NIỀM VUI</p>
-          <h1>Linh Thú Viên</h1>
-        </div>
+    <div className={state.settings.reducedMotion ? 'app app-reduced-motion' : 'app'}>
+      <div className="page-backdrop" aria-hidden="true" />
+      <header className="app-topbar">
+        <a
+          className="brand"
+          href="#garden"
+          onClick={(event) => {
+            event.preventDefault();
+            setActivePage('garden');
+          }}
+        >
+          <span className="brand-symbol" aria-hidden="true">✿</span>
+          <span>
+            <strong>Linh Thú Viên</strong>
+            <small>Một khu vườn nhỏ · Vô vàn niềm vui</small>
+          </span>
+        </a>
+        <span className="topbar-promise"><span aria-hidden="true">☀</span> Vui vẻ là số 1</span>
       </header>
 
-      <section className="welcome-card" aria-labelledby="welcome-title">
-        <div className="garden-scene" aria-hidden="true">
-          <span className="sun sun-one" />
-          <span className="cloud cloud-one" />
-          <span className="cloud cloud-two" />
-          <span className="hill hill-back" />
-          <span className="hill hill-front" />
-          <span className="flower flower-one">✿</span>
-          <span className="flower flower-two">✿</span>
-          <span className="flower flower-three">✿</span>
-          <div className="pet-stone">
-            <span className="pet-emoji">🐺</span>
-            <span className="pet-sparkle sparkle-one">✦</span>
-            <span className="pet-sparkle sparkle-two">✧</span>
-          </div>
-        </div>
+      <nav className="main-navigation" aria-label="Điều hướng chính">
+        {NAVIGATION_ITEMS.map((item) => (
+          <button
+            aria-current={activePage === item.id ? 'page' : undefined}
+            className={activePage === item.id ? 'nav-item nav-item-active' : 'nav-item'}
+            key={item.id}
+            type="button"
+            onClick={() => setActivePage(item.id)}
+          >
+            <span aria-hidden="true">{item.emoji}</span>
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
 
-        <div className="welcome-copy">
-          <p className="welcome-kicker">CHÀO MỪNG BẠN GHÉ VƯỜN</p>
-          <h2 id="welcome-title">Một nơi để thảnh thơi và mỉm cười.</h2>
-          <p className="welcome-description">
-            Sói Xám Bạc đang chờ được làm quen. Khu vườn đang được vun trồng
-            từng chút một — không vội, không nhiệm vụ, không áp lực.
-          </p>
-          <div className="pet-note">
-            <span className="pet-note-icon" aria-hidden="true">🐾</span>
-            <span>
-              <strong>Sói Xám Bạc</strong>
-              <small>Linh thú khởi nguồn · Điềm tĩnh và tò mò</small>
-            </span>
-            <span className="coming-soon">SẮP GẶP</span>
-          </div>
-        </div>
-      </section>
+      <main className="main-content" id="main-content" key={activePage}>
+        {renderPage()}
+      </main>
 
-      <footer className="gentle-footer">
-        <p>Vào chơi một chút — vui cả ngày.</p>
-        <span>Khung nền ban đầu · Gameplay sẽ được bổ sung sau khi kiểm chứng.</span>
+      <footer className="app-footer">
+        <span>Vào chơi một chút — vui cả ngày.</span>
+        <span>Không vội · Không áp lực · Luôn được chào đón</span>
       </footer>
-    </main>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <GameProvider>
+      <AppFrame />
+    </GameProvider>
   );
 }
