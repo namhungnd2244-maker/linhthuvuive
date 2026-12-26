@@ -45,25 +45,21 @@ export function SettingsScreen() {
       key: 'reducedMotion' as const,
       title: 'Giảm chuyển động',
       description: 'Tắt hoặc giảm hoạt ảnh trang trí.',
-      action: 'settings/reduced-motion' as const,
     },
     {
       key: 'soundEffects' as const,
       title: 'Âm thanh vui',
       description: 'Âm thanh nhỏ chỉ phát sau khi bạn chạm; mặc định tắt.',
-      action: 'settings/sound-effects' as const,
     },
     {
       key: 'highContrast' as const,
       title: 'Tương phản cao',
       description: 'Làm rõ chữ, đường viền và trạng thái điều khiển.',
-      action: 'settings/high-contrast' as const,
     },
     {
       key: 'largeText' as const,
       title: 'Chữ lớn hơn',
       description: 'Tăng cỡ chữ giao diện để dễ đọc.',
-      action: 'settings/large-text' as const,
     },
   ];
 
@@ -82,10 +78,7 @@ export function SettingsScreen() {
             <input
               type="checkbox"
               checked={state.settings[preference.key]}
-              onChange={(event) => dispatch({
-                type: preference.action,
-                enabled: event.currentTarget.checked,
-              })}
+              onChange={(event) => updatePreference(preference.key, event.currentTarget.checked)}
             />
           </label>
         ))}
