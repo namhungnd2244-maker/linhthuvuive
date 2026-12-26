@@ -19,6 +19,15 @@ describe('spirit pet catalog', () => {
     }
   });
 
+  it('gives the three friends distinct movement signatures and idle gestures', () => {
+    expect(new Set(SPIRIT_PETS.map((pet) => pet.motionStyle)).size).toBe(3);
+    expect(new Set(SPIRIT_PETS.map((pet) => pet.idleGesture)).size).toBe(3);
+    for (const pet of SPIRIT_PETS) {
+      expect(pet.idleGesture).toBeTruthy();
+      expect(pet.actions.every((action) => Boolean(action.gesture))).toBe(true);
+    }
+  });
+
   it('provides multiple playful responses for every action', () => {
     for (const pet of SPIRIT_PETS) {
       for (const action of pet.actions) {
