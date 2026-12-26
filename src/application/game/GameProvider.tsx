@@ -16,7 +16,7 @@ interface GameContextValue {
 const GameContext = createContext<GameContextValue | null>(null);
 
 export function GameProvider({ children }: PropsWithChildren) {
-  const [state, dispatch] = useReducer(reduceGameState, loadGameState());
+  const [state, dispatch] = useReducer(reduceGameState, undefined, () => loadGameState());
 
   useEffect(() => {
     saveGameState(state);
