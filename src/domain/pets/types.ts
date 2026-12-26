@@ -25,6 +25,7 @@ export interface SpiritPet {
   readonly personality: string;
   readonly magicalQuirk: string;
   readonly motionStyle: 'calm' | 'mischief' | 'guardian';
+  readonly motionDescription: string;
   readonly idleGesture: PetGesture;
   readonly likes: readonly string[];
   readonly idleBehaviors: readonly string[];
