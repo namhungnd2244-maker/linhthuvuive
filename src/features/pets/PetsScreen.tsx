@@ -1,50 +1,42 @@
-import { useGame } from '../../application/game/GameProvider';
 import { SPIRIT_PETS } from '../../domain/pets/catalog';
 import { PageHeader } from '../../shared/components/PageHeader';
 import { PetPortrait } from '../../shared/components/PetPortrait';
 
 export function PetsScreen() {
-  const { state, dispatch } = useGame();
-
   return (
     <div className="screen-stack">
       <PageHeader
-        kicker="NHỮNG NGƯỜI BẠN NHỎ"
-        title="Sổ linh thú"
-        description="Mỗi linh thú có một cá tính riêng. Không có linh thú nào quý giá hơn vì độ mạnh hay độ hiếm."
+        kicker="MỖI BẠN MỘT CÁ TÍNH"
+        title="Những người bạn trong vườn"
+        description="Không có ai mạnh hơn hay quý hơn ai. Mỗi linh thú mang đến một kiểu niềm vui riêng."
       />
 
-      <div className="pet-grid">
-        {SPIRIT_PETS.map((pet) => {
-          const isOwned = state.unlockedPetIds.includes(pet.id);
-          const isSelected = state.selectedPetId === pet.id;
-
-          return (
-            <article className={`pet-card ${isSelected ? 'pet-card-selected' : ''}`} key={pet.id}>
-              <PetPortrait emoji={pet.emoji} name={pet.name} />
-              <div className="pet-card-copy">
-                <p className="eyebrow">{pet.subtitle}</p>
-                <h2>{pet.name}</h2>
-                <p>{pet.introduction}</p>
-                <p className="muted">{pet.personality}</p>
+      <div className="pet-gallery">
+        {SPIRIT_PETS.map((pet) => (
+          <article className="pet-gallery-card" key={pet.id}>
+            <PetPortrait emoji={pet.emoji} name={pet.name} className="gallery-portrait" />
+            <div className="pet-gallery-copy">
+              <p className="eyebrow">{pet.subtitle}</p>
+              <h2>{pet.name}</h2>
+              <p>{pet.personality}</p>
+              <div className="magical-quirk">
+                <span aria-hidden="true">✨</span>
+                <span>{pet.magicalQuirk}</span>
               </div>
-              {isOwned ? (
-                <button
-                  className={isSelected ? 'button button-soft' : 'button button-primary'}
-                  type="button"
-                  disabled={isSelected}
-                  onClick={() => dispatch({ type: 'pet/select', petId: pet.id })}
-                >
-                  {isSelected ? 'Đang đồng hành' : 'Chọn làm bạn'}
-                </button>
-              ) : (
-                <span className="soft-tag">Đang được vun trồng</span>
-              )}
-            </article>
-          );
-        })}
+              <p className="likes-line"><strong>Thích:</strong> {pet.likes.join(' · ')}</p>
+              <div className="idle-list">
+                <strong>Đôi khi bạn có thể bắt gặp:</strong>
+                <ul>
+                  {pet.idleBehaviors.slice(0, 2).map((behavior) => (
+                    <li key={behavior}>{behavior}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
-      <p className="gentle-note">Các thẻ “Đang được vun trồng” là bản xem trước ý tưởng, chưa phải nội dung có thể mở khóa hoặc mua.</p>
+      <p className="gentle-note">Sổ linh thú chỉ để bạn làm quen với các bạn nhỏ. Không có độ hiếm, cấp bậc hay điều kiện mở khóa.</p>
     </div>
   );
 }
