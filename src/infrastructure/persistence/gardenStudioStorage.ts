@@ -17,9 +17,7 @@ export function normalizeGardenStudio(value: unknown): GardenStudioState {
   const fallback = createGardenStudio();
   if (!isRecord(value)) return fallback;
 
-  const backdrop = GARDEN_BACKDROPS.some((item) => item.id === value.backdrop)
-    ? value.backdrop
-    : fallback.backdrop;
+  const backdrop = GARDEN_BACKDROPS.find((item) => item.id === value.backdrop)?.id ?? fallback.backdrop;
   const decorations = Array.isArray(value.decorations)
     ? [...new Set(value.decorations.filter((id): id is string =>
         typeof id === 'string' && GARDEN_DECORATIONS.some((item) => item.id === id),
