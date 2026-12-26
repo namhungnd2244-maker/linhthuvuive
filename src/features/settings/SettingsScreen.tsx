@@ -38,24 +38,11 @@ export function SettingsScreen() {
       <PageHeader
         kicker="THEO CÁCH BẠN THÍCH"
         title="Cài đặt"
-        description="Bạn có thể tùy chỉnh trải nghiệm, xuất dữ liệu hoặc đặt lại dữ liệu trên thiết bị."
+        description="Bạn có thể tùy chỉnh khả năng tiếp cận, xuất dữ liệu hoặc đặt lại dữ liệu trên thiết bị."
       />
 
       <section className="settings-card">
-        <h2>Trải nghiệm</h2>
-        <label className="setting-row">
-          <span>
-            <strong>Âm thanh</strong>
-            <small>Mặc định tắt. Bạn tự chọn khi muốn nghe.</small>
-          </span>
-          <input
-            type="checkbox"
-            checked={state.settings.soundEnabled}
-            onChange={(event) =>
-              dispatch({ type: 'settings/sound', enabled: event.currentTarget.checked })
-            }
-          />
-        </label>
+        <h2>Khả năng tiếp cận</h2>
         <label className="setting-row">
           <span>
             <strong>Giảm chuyển động</strong>
