@@ -19,8 +19,9 @@ Một khu vườn kỳ diệu nơi linh thú có cá tính riêng, tự tạo ra
 - Góc khám phá có các chi tiết tương tác.
 - Mini-game Bong Bóng Bất Ngờ: domain helper thuần, state transition nguyên tử; không điểm số, không thời hạn.
 - Góc sáng tạo: tự chọn phông cảnh, bật/tắt đồ trang trí và sắp xếp ba linh thú; chỉ lưu trên thiết bị khi người chơi chủ động bấm Lưu; có thể in/lưu thành PDF.
-- Cài đặt giảm chuyển động và lưu cục bộ.
-- **Đây là prototype có tương tác**, chưa phải game hoàn chỉnh; hình linh thú hiện dùng emoji/CSS placeholder, chưa có asset minh họa/animation sản xuất và chưa có playtest.
+- Cài đặt: giảm chuyển động, âm thanh tùy chọn (mặc định tắt), tương phản cao và chữ lớn; có focus quản lý khi chuyển màn hình.
+- Góp ý playtest hoàn toàn tự nguyện; không yêu cầu danh tính, không tự gửi mạng, chỉ tải tệp JSON khi người chơi chủ động chọn.
+- **Đây là Release Candidate kỹ thuật đang chờ QA**, chưa phải bản phát hành GO; hình linh thú hiện dùng emoji/CSS placeholder, chưa có asset minh họa sản xuất và chưa có playtest người thật.
 
 ## Cấu trúc mã nguồn
 
@@ -37,6 +38,7 @@ src/
     explore/           # Optional garden discoveries
     play/               # Bubble-popping mini-game
     settings/            # Accessibility and local settings
+    feedback/            # Voluntary local-only playtest feedback
   infrastructure/
     persistence/        # Versioned localStorage adapter and tests
   shared/components/   # Reusable UI
@@ -65,9 +67,9 @@ vitest.config.ts
 | B02 — Three Personalities | Hoàn thiện khác biệt hành vi Sói, Cáo, Nghê | Đang prototype |
 | B03 — Playful Mini-game | Hoàn thiện Bong Bóng Bất Ngờ; thử thêm một trò nếu thật sự vui | Domain tests PASS; chưa playtest |
 | B04 — Curiosity & Creativity | Khám phá chi tiết, trang trí và chụp ảnh tự do | CI PASS tổng thể 34/34; chờ visual QA/playtest |
-| B05 — Feel & Accessibility | Asset, âm thanh tùy chọn, giảm chuyển động, polish | Chưa hoàn thành |
-| B06 — Joy Playtest | Quan sát người chơi, phản hồi tự nguyện, sửa yếu tố nhàm/khó chịu | Chưa bắt đầu |
-| B07 — Release Candidate | Regression, dữ liệu, privacy, QA và GO/NO-GO | Chưa bắt đầu |
+| B05 — Feel & Accessibility | Âm thanh tùy chọn, giảm chuyển động, tương phản, chữ lớn, focus | Code + tests; cần thiết bị QA |
+| B06 — Joy Playtest | Quy trình playtest, góp ý tự nguyện và sửa yếu tố nhàm/khó chịu | Có protocol + form local-only; chưa chạy playtest thật |
+| B07 — Release Candidate | Regression, dữ liệu, privacy, QA và GO/NO-GO | Checklist + artifact smoke verifier; chờ Duet, device QA và playtest |
 
 Không tuyên bố “đã vui” khi chưa playtest với người thật. Không thêm tính năng chỉ để tăng thời gian ở lại.
 
