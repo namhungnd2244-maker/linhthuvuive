@@ -1,0 +1,118 @@
+:root {
+  font-family: ui-rounded, "Segoe UI", "Nunito Sans", system-ui, sans-serif;
+  color: #294336;
+  background: #edf6ed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  --color-ink: #294336;
+  --color-muted: #718477;
+  --color-leaf: #6f9e75;
+  --color-sun: #f4c978;
+  --color-cream: #fffdf6;
+  --shadow-soft: 0 24px 70px rgb(64 98 72 / 12%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 12%, rgb(255 255 255 / 85%), transparent 28rem),
+    linear-gradient(145deg, #f0f8ef 0%, #e7f2e8 48%, #f7f3e8 100%);
+}
+
+button, input, textarea { font: inherit; }
+
+.app-shell {
+  width: min(100% - 36px, 1080px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 34px 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-header { display: flex; align-items: center; gap: 13px; margin-bottom: 28px; }
+.brand-mark {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 17px; color: #fff; font-size: 26px;
+  background: linear-gradient(145deg, #8dbb8d, #5f946e);
+  box-shadow: 0 8px 20px rgb(75 125 84 / 22%);
+}
+.eyebrow, .welcome-kicker { margin: 0; color: var(--color-muted); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.brand-header h1 { margin: 3px 0 0; font-size: clamp(22px, 4vw, 29px); letter-spacing: -.04em; }
+
+.welcome-card {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+  min-height: 540px;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 32px;
+  background: var(--color-cream);
+  box-shadow: var(--shadow-soft);
+}
+.garden-scene {
+  position: relative; min-height: 540px; overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #d6eced 0%, #e9f3dc 64%, #c5dfb3 100%);
+}
+.sun { position: absolute; top: 12%; right: 17%; width: 82px; aspect-ratio: 1; border-radius: 50%; background: #ffe3a5; box-shadow: 0 0 0 18px rgb(255 239 197 / 30%), 0 0 75px rgb(255 223 153 / 75%); }
+.cloud { position: absolute; height: 22px; width: 92px; border-radius: 30px; background: rgb(255 255 255 / 72%); filter: blur(.2px); }
+.cloud::before, .cloud::after { content: ""; position: absolute; bottom: 5px; border-radius: 50%; background: inherit; }
+.cloud::before { left: 18px; width: 35px; height: 35px; }
+.cloud::after { left: 43px; width: 27px; height: 27px; }
+.cloud-one { top: 22%; left: 13%; transform: scale(.85); }
+.cloud-two { top: 31%; right: 9%; transform: scale(.58); opacity: .7; }
+.hill { position: absolute; right: -12%; bottom: -17%; left: -12%; height: 48%; border-radius: 50% 50% 0 0 / 25% 25% 0 0; }
+.hill-back { bottom: -9%; background: #a9cda0; transform: rotate(-7deg); }
+.hill-front { bottom: -23%; left: 18%; background: #82b682; transform: rotate(8deg); }
+.pet-stone {
+  position: absolute; z-index: 2; left: 50%; bottom: 19%; transform: translateX(-50%);
+  width: 190px; height: 145px; display: grid; place-items: center;
+  border-radius: 48% 48% 42% 42%;
+  background: radial-gradient(ellipse at 50% 30%, #d4cbb4, #a99d87 76%);
+  box-shadow: inset 0 8px 14px rgb(255 255 255 / 35%), 0 22px 22px rgb(52 92 57 / 17%);
+}
+.pet-emoji { position: relative; z-index: 3; font-size: 104px; line-height: 1; filter: drop-shadow(0 10px 8px rgb(43 65 46 / 15%)); }
+.pet-sparkle { position: absolute; color: #fff9d9; text-shadow: 0 0 12px #fff; }
+.sparkle-one { top: 8px; right: 20px; font-size: 27px; }
+.sparkle-two { top: 42px; left: 12px; font-size: 22px; }
+.flower { position: absolute; z-index: 3; color: #fff5de; text-shadow: 0 2px 5px rgb(70 104 67 / 18%); }
+.flower-one { left: 13%; bottom: 18%; font-size: 32px; }
+.flower-two { right: 12%; bottom: 27%; font-size: 25px; }
+.flower-three { right: 24%; bottom: 11%; font-size: 18px; }
+
+.welcome-copy { align-self: center; padding: clamp(28px, 5vw, 56px); }
+.welcome-kicker { color: #7d9c79; }
+.welcome-copy h2 { max-width: 440px; margin: 14px 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -.055em; }
+.welcome-description { max-width: 430px; margin: 0; color: #6c7e70; font-size: 15px; line-height: 1.8; }
+.pet-note { display: flex; align-items: center; gap: 12px; margin-top: 30px; padding: 14px; border: 1px solid #e7eddf; border-radius: 18px; background: #f8faf3; }
+.pet-note-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: #edf4e6; font-size: 21px; }
+.pet-note strong, .pet-note small { display: block; }
+.pet-note strong { font-size: 14px; }
+.pet-note small { margin-top: 4px; color: var(--color-muted); font-size: 11px; }
+.coming-soon { margin-left: auto; color: #809978; font-size: 9px; font-weight: 800; letter-spacing: .1em; white-space: nowrap; }
+.gentle-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 20px 5px 0; color: #758a78; }
+.gentle-footer p { margin: 0; color: #567b5c; font-size: 13px; font-weight: 700; }
+.gentle-footer span { font-size: 11px; }
+
+@media (max-width: 760px) {
+  .app-shell { width: min(100% - 24px, 560px); padding-top: 22px; }
+  .brand-header { margin-bottom: 18px; }
+  .welcome-card { grid-template-columns: 1fr; min-height: auto; border-radius: 26px; }
+  .garden-scene { min-height: 330px; }
+  .pet-stone { bottom: 12%; transform: translateX(-50%) scale(.82); }
+  .welcome-copy { padding: 28px 24px 30px; }
+  .welcome-copy h2 { max-width: 100%; }
+  .gentle-footer { padding: 15px 4px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
