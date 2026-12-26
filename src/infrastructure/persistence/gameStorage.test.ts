@@ -30,7 +30,7 @@ describe('local game storage', () => {
     expect(loadGameState(new MemoryStorage())).toEqual(createInitialGameState());
   });
 
-  it('round-trips supported local preferences', () => {
+  it('round-trips accessibility preferences', () => {
     const storage = new MemoryStorage();
     const state = reduceGameState(createInitialGameState(), {
       type: 'settings/reduced-motion',
@@ -56,11 +56,15 @@ describe('local game storage', () => {
     expect(storage.getItem(GAME_STORAGE_KEY)).toBeNull();
   });
 
-  it('exports a human-readable JSON snapshot', () => {
+  it('exports a human-readable settings snapshot without personal profile data', () => {
     const exported = exportGameState(createInitialGameState());
-    const parsed = JSON.parse(exported) as { product: string; state: { selectedPetId: string } };
+    const parsed = JSON.parse(exported) as {
+      product: string;
+      state: { schemaVersion: number; settings: { reducedMotion: boolean } };
+    };
 
     expect(parsed.product).toBe('Linh Thú Viên');
-    expect(parsed.state.selectedPetId).toBe('silver-wolf');
+    expect(parsed.state.schemaVersion).toBe(2);
+    expect(parsed.state.settings.reducedMotion).toBe(false);
   });
 });
