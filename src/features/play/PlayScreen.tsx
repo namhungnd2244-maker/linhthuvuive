@@ -21,9 +21,10 @@ export function PlayScreen() {
   }));
 
   function pop(id: string) {
+    if (!game.remaining.includes(id)) return;
+    playBubblePop(state.settings.soundEffects);
     setGame((current) => {
       if (!current.remaining.includes(id)) return current;
-      playBubblePop(state.settings.soundEffects);
       return {
         remaining: popBubble(current.remaining, id),
         poppedCount: current.poppedCount + 1,
