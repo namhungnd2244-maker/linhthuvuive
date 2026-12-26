@@ -27,3 +27,6 @@ jobs:
 
       - name: Typecheck, test and build
         run: npm run check
+
+      - name: Verify release artifact
+        run: npm run verify:release
